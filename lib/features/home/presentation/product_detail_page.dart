@@ -17,98 +17,64 @@ class ProductDetailPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListenableBuilder(
-      listenable: viewModel,
-      builder: (context, child) {
-        return Scaffold(
-          body: NestedScrollView(
-            headerSliverBuilder: (context, innerBoxIsScrolled) => [
-              SliverAppBar(
-                expandedHeight: MediaQuery.of(context).size.height * 0.40,
-                pinned: true,
-                actions: [
-                  IconButton(
-                    onPressed: () => viewModel.toggleFavoriteProduct(product),
-                    icon: Icon(
-                      viewModel.isFavorite(product.id)
-                          ? Icons.favorite
-                          : Icons.favorite_outline,
-                    ),
-                  ),
-                ],
-                flexibleSpace: FlexibleSpaceBar(
-                  background: Hero(
-                    tag: product.id,
-                    child: Image.network(
-                      product.thumbnail,
-                      width: double.infinity,
-                      fit: BoxFit.cover,
-                      errorBuilder: (context, error, stackTrace) =>
-                          Icon(Icons.error, size: 64),
-                    ),
-                  ),
-                ),
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Product details'),
+        actions: [
+          ListenableBuilder(
+            listenable: viewModel,
+            builder: (context, child) => IconButton(
+              tooltip: 'Favorite',
+              onPressed: () => viewModel.toggleFavoriteProduct(product),
+              icon: Icon(
+                viewModel.isFavorite(product.id)
+                    ? Icons.favorite
+                    : Icons.favorite_outline,
               ),
-            ],
-            body: ListView(
-              padding: const EdgeInsets.all(16),
-              children: [
-                Text(
-                  product.title,
-                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                SizedBox(height: 8),
-                Text(product.category),
-                SizedBox(height: 8),
-                Text(
-                  '\$${product.price.toStringAsFixed(2)}',
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                SizedBox(height: 8),
-                Row(
-                  children: [
-                    Icon(
-                      Icons.star,
-                      size: 18,
-                      color: Theme.of(context).colorScheme.tertiary,
-                    ),
-                    Text(product.rating.toStringAsFixed(1)),
-                    SizedBox(width: 16),
-                    Text('Stock: ${product.stock}'),
-                  ],
-                ),
-                SizedBox(height: 16),
-                Text(product.description),
-                SizedBox(height: 16),
-                Text('Brand: ${product.brand ?? 'No brand'}'),
-                SizedBox(height: 24),
-                SizedBox(
-                  width: double.infinity,
-                  child: FilledButton.icon(
-                    onPressed: () async {
-                      await cartViewModel.addProduct(product);
-
-                      if (!context.mounted) {
-                        return;
-                      }
-
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text('Added to cart')),
-                      );
-                    },
-                    icon: Icon(Icons.add_shopping_cart),
-                    label: Text('Add to cart'),
-                  ),
-                ),
-              ],
             ),
           ),
-        );
-      },
+        ],
+      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Image.network(
+              product.thumbnail,
+              width: double.infinity,
+              height: 240,
+              fit: BoxFit.contain,
+              errorBuilder: (context, error, stackTrace) =>
+                  const SizedBox(height: 240, child: Icon(Icons.error_outline)),
+            ),
+            const SizedBox(height: 16),
+            Text(
+              product.title,
+              style: Theme.of(context).textTheme.headlineSmall,
+            ),
+            Text('Category: ${product.category}'),
+            Text('Price: \$${product.price.toStringAsFixed(2)}'),
+            Text('Rating: ${product.rating}'),
+            Text('Stock: ${product.stock}'),
+            Text('Brand: ${product.brand ?? 'No brand'}'),
+            const SizedBox(height: 16),
+            Text(product.description),
+            const SizedBox(height: 24),
+            FilledButton.icon(
+              onPressed: () async {
+                await cartViewModel.addProduct(product);
+                if (!context.mounted) return;
+                ScaffoldMessenger.of(
+                  context,
+                ).showSnackBar(const SnackBar(content: Text('Added to cart')));
+              },
+              icon: const Icon(Icons.add_shopping_cart),
+              label: const Text('Add to cart'),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
