@@ -31,6 +31,7 @@ class _HomePageState extends State<HomePage> {
       builder: (context, child) {
         return Column(
           children: [
+            // BUSCADOR (caso 7): quita este Padding y sigue la guía para limpiar referencias.
             Padding(
               padding: const EdgeInsets.all(8),
               child: Row(
@@ -54,6 +55,7 @@ class _HomePageState extends State<HomePage> {
                 ],
               ),
             ),
+            // CATEGORÍAS (caso 8): quita este Padding y sigue la guía.
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8),
               child: DropdownButton<String>(

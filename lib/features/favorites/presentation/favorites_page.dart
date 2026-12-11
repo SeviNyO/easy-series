@@ -9,11 +9,7 @@ class FavoritesPage extends StatelessWidget {
   final HomeViewModel viewModel;
   final CartViewModel cartViewModel;
 
-  const new({
-    super.key,
-    required this.viewModel,
-    required this.cartViewModel,
-  });
+  const new({super.key, required this.viewModel, required this.cartViewModel});
 
   @override
   Widget build(BuildContext context) {
@@ -41,6 +37,7 @@ class FavoritesPage extends StatelessWidget {
                 itemBuilder: (context, index) {
                   final Product product = viewModel.favorites[index];
 
+                  // DESLIZAR (caso 6): quita Dismissible, conserva GestureDetector.
                   return Dismissible(
                     key: ValueKey(product.id),
                     direction: DismissDirection.endToStart,
