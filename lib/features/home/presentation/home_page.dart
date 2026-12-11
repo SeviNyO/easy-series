@@ -9,11 +9,7 @@ class HomePage extends StatefulWidget {
   final HomeViewModel viewModel;
   final CartViewModel cartViewModel;
 
-  const new({
-    super.key,
-    required this.viewModel,
-    required this.cartViewModel,
-  });
+  const new({super.key, required this.viewModel, required this.cartViewModel});
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -106,9 +102,10 @@ class _HomePageState extends State<HomePage> {
                           ),
                           child: ProductCard(
                             product: product,
+                            imageOnTop: true,
                             isFavorite: widget.viewModel.isFavorite(product.id),
-                            onToggleFavorite: () => widget.viewModel
-                                .toggleFavoriteProduct(product),
+                            onToggleFavorite: () =>
+                                widget.viewModel.toggleFavoriteProduct(product),
                           ),
                         );
                       },
