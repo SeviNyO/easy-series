@@ -1,7 +1,9 @@
+import 'package:easy_shop/core/service_locator.dart';
 import 'package:easy_shop/core/theme.dart';
 import 'package:flutter/material.dart';
 
 void main() {
+  setupDependencies();
   runApp(const MainApp());
 }
 
