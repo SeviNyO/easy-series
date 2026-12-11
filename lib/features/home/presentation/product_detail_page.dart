@@ -1,3 +1,4 @@
+import 'package:easy_shop/features/cart/presentation/cart_view_model.dart';
 import 'package:easy_shop/features/home/domain/product.dart';
 import 'package:easy_shop/features/home/presentation/home_view_model.dart';
 import 'package:flutter/material.dart';
@@ -5,11 +6,13 @@ import 'package:flutter/material.dart';
 class ProductDetailPage extends StatelessWidget {
   final Product product;
   final HomeViewModel viewModel;
+  final CartViewModel cartViewModel;
 
   const new({
     super.key,
     required this.product,
     required this.viewModel,
+    required this.cartViewModel,
   });
 
   @override
@@ -82,6 +85,25 @@ class ProductDetailPage extends StatelessWidget {
                 Text(product.description),
                 SizedBox(height: 16),
                 Text('Brand: ${product.brand ?? 'No brand'}'),
+                SizedBox(height: 24),
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton.icon(
+                    onPressed: () async {
+                      await cartViewModel.addProduct(product);
+
+                      if (!context.mounted) {
+                        return;
+                      }
+
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text('Added to cart')),
+                      );
+                    },
+                    icon: Icon(Icons.add_shopping_cart),
+                    label: Text('Add to cart'),
+                  ),
+                ),
               ],
             ),
           ),

@@ -1,3 +1,4 @@
+import 'package:easy_shop/features/cart/presentation/cart_view_model.dart';
 import 'package:easy_shop/features/home/domain/product.dart';
 import 'package:easy_shop/features/home/presentation/home_view_model.dart';
 import 'package:easy_shop/features/home/presentation/product_card.dart';
@@ -6,8 +7,13 @@ import 'package:flutter/material.dart';
 
 class FavoritesPage extends StatelessWidget {
   final HomeViewModel viewModel;
+  final CartViewModel cartViewModel;
 
-  const new({super.key, required this.viewModel});
+  const new({
+    super.key,
+    required this.viewModel,
+    required this.cartViewModel,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -57,6 +63,7 @@ class FavoritesPage extends StatelessWidget {
                           builder: (context) => ProductDetailPage(
                             product: product,
                             viewModel: viewModel,
+                            cartViewModel: cartViewModel,
                           ),
                         ),
                       ),

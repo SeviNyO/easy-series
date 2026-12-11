@@ -1,3 +1,4 @@
+import 'package:easy_shop/features/cart/presentation/cart_view_model.dart';
 import 'package:easy_shop/features/home/domain/product.dart';
 import 'package:easy_shop/features/home/presentation/home_view_model.dart';
 import 'package:easy_shop/features/home/presentation/product_card.dart';
@@ -6,8 +7,13 @@ import 'package:flutter/material.dart';
 
 class HomePage extends StatefulWidget {
   final HomeViewModel viewModel;
+  final CartViewModel cartViewModel;
 
-  const new({super.key, required this.viewModel});
+  const new({
+    super.key,
+    required this.viewModel,
+    required this.cartViewModel,
+  });
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -94,6 +100,7 @@ class _HomePageState extends State<HomePage> {
                               builder: (context) => ProductDetailPage(
                                 product: product,
                                 viewModel: widget.viewModel,
+                                cartViewModel: widget.cartViewModel,
                               ),
                             ),
                           ),

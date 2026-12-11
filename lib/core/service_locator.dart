@@ -4,6 +4,14 @@ import 'package:easy_shop/features/auth/domain/auth_repository.dart';
 import 'package:easy_shop/features/auth/infrastructure/auth_repository_impl.dart';
 import 'package:easy_shop/features/auth/infrastructure/remote/auth_api.dart';
 import 'package:easy_shop/features/auth/presentation/login_view_model.dart';
+import 'package:easy_shop/features/cart/application/add_cart_item_use_case.dart';
+import 'package:easy_shop/features/cart/application/get_cart_items_use_case.dart';
+import 'package:easy_shop/features/cart/application/remove_cart_item_use_case.dart';
+import 'package:easy_shop/features/cart/application/update_cart_item_quantity_use_case.dart';
+import 'package:easy_shop/features/cart/domain/cart_repository.dart';
+import 'package:easy_shop/features/cart/infrastructure/cart_repository_impl.dart';
+import 'package:easy_shop/features/cart/infrastructure/local/cart_dao.dart';
+import 'package:easy_shop/features/cart/presentation/cart_view_model.dart';
 import 'package:easy_shop/features/favorites/application/get_favorites_use_case.dart';
 import 'package:easy_shop/features/favorites/application/remove_favorite_use_case.dart';
 import 'package:easy_shop/features/favorites/application/toggle_favorite_use_case.dart';
@@ -40,6 +48,25 @@ void setupDependencies() {
     () => RemoveFavoriteUseCase(repository: getIt<FavoriteRepository>()),
   );
 
+  getIt.registerLazySingleton<CartDao>(
+    () => CartDao(appDatabase: getIt<AppDatabase>()),
+  );
+  getIt.registerLazySingleton<CartRepository>(
+    () => CartRepositoryImpl(dao: getIt<CartDao>()),
+  );
+  getIt.registerLazySingleton<GetCartItemsUseCase>(
+    () => GetCartItemsUseCase(repository: getIt<CartRepository>()),
+  );
+  getIt.registerLazySingleton<AddCartItemUseCase>(
+    () => AddCartItemUseCase(repository: getIt<CartRepository>()),
+  );
+  getIt.registerLazySingleton<UpdateCartItemQuantityUseCase>(
+    () => UpdateCartItemQuantityUseCase(repository: getIt<CartRepository>()),
+  );
+  getIt.registerLazySingleton<RemoveCartItemUseCase>(
+    () => RemoveCartItemUseCase(repository: getIt<CartRepository>()),
+  );
+
   getIt.registerLazySingleton<ProductApi>(() => ProductApi());
   getIt.registerLazySingleton<ProductRepository>(
     () => ProductRepositoryImpl(api: getIt<ProductApi>()),
@@ -65,6 +92,14 @@ void setupDependencies() {
       getFavorites: getIt<GetFavoritesUseCase>(),
       toggleFavorite: getIt<ToggleFavoriteUseCase>(),
       removeFavorite: getIt<RemoveFavoriteUseCase>(),
+    ),
+  );
+  getIt.registerLazySingleton<CartViewModel>(
+    () => CartViewModel(
+      getCartItems: getIt<GetCartItemsUseCase>(),
+      addCartItem: getIt<AddCartItemUseCase>(),
+      updateCartItemQuantity: getIt<UpdateCartItemQuantityUseCase>(),
+      removeCartItem: getIt<RemoveCartItemUseCase>(),
     ),
   );
 
