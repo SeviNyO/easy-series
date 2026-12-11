@@ -91,11 +91,18 @@ class _HomePageState extends State<HomePage> {
                           onTap: () => Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) =>
-                                  ProductDetailPage(product: product),
+                              builder: (context) => ProductDetailPage(
+                                product: product,
+                                viewModel: widget.viewModel,
+                              ),
                             ),
                           ),
-                          child: ProductCard(product: product),
+                          child: ProductCard(
+                            product: product,
+                            isFavorite: widget.viewModel.isFavorite(product.id),
+                            onToggleFavorite: () => widget.viewModel
+                                .toggleFavoriteProduct(product),
+                          ),
                         );
                       },
                     ),

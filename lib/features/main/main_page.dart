@@ -1,17 +1,55 @@
 import 'package:easy_shop/core/service_locator.dart';
+import 'package:easy_shop/features/favorites/presentation/favorites_page.dart';
 import 'package:easy_shop/features/home/presentation/home_page.dart';
 import 'package:easy_shop/features/home/presentation/home_view_model.dart';
 import 'package:flutter/material.dart';
 
-class MainPage extends StatelessWidget {
+class MainPage extends StatefulWidget {
   const new({super.key});
+
+  @override
+  State<MainPage> createState() => _MainPageState();
+}
+
+class _MainPageState extends State<MainPage> {
+  int selectedIndex = 0;
+  late final HomeViewModel viewModel;
+  late final List<Widget> pages;
+
+  @override
+  void initState() {
+    super.initState();
+    viewModel = getIt<HomeViewModel>();
+    pages = [
+      HomePage(viewModel: viewModel),
+      FavoritesPage(viewModel: viewModel),
+    ];
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text('Easy Shop')),
-      body: SafeArea(
-        child: HomePage(viewModel: getIt<HomeViewModel>()),
+      body: SafeArea(child: pages[selectedIndex]),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: selectedIndex,
+        onDestinationSelected: (value) {
+          setState(() {
+            selectedIndex = value;
+          });
+        },
+        destinations: [
+          NavigationDestination(
+            icon: Icon(Icons.storefront_outlined),
+            selectedIcon: Icon(Icons.storefront),
+            label: 'Products',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.favorite_outline),
+            selectedIcon: Icon(Icons.favorite),
+            label: 'Favorites',
+          ),
+        ],
       ),
     );
   }

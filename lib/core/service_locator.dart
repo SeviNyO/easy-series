@@ -1,8 +1,15 @@
+import 'package:easy_shop/core/app_database.dart';
 import 'package:easy_shop/features/auth/application/login_use_case.dart';
 import 'package:easy_shop/features/auth/domain/auth_repository.dart';
 import 'package:easy_shop/features/auth/infrastructure/auth_repository_impl.dart';
 import 'package:easy_shop/features/auth/infrastructure/remote/auth_api.dart';
 import 'package:easy_shop/features/auth/presentation/login_view_model.dart';
+import 'package:easy_shop/features/favorites/application/get_favorites_use_case.dart';
+import 'package:easy_shop/features/favorites/application/remove_favorite_use_case.dart';
+import 'package:easy_shop/features/favorites/application/toggle_favorite_use_case.dart';
+import 'package:easy_shop/features/favorites/domain/favorite_repository.dart';
+import 'package:easy_shop/features/favorites/infrastructure/favorite_repository_impl.dart';
+import 'package:easy_shop/features/favorites/infrastructure/local/favorite_dao.dart';
 import 'package:easy_shop/features/home/application/get_categories_use_case.dart';
 import 'package:easy_shop/features/home/application/get_products_by_category_use_case.dart';
 import 'package:easy_shop/features/home/application/get_products_use_case.dart';
@@ -16,6 +23,23 @@ import 'package:get_it/get_it.dart';
 final getIt = GetIt.instance;
 
 void setupDependencies() {
+  getIt.registerLazySingleton<AppDatabase>(() => AppDatabase());
+  getIt.registerLazySingleton<FavoriteDao>(
+    () => FavoriteDao(appDatabase: getIt<AppDatabase>()),
+  );
+  getIt.registerLazySingleton<FavoriteRepository>(
+    () => FavoriteRepositoryImpl(dao: getIt<FavoriteDao>()),
+  );
+  getIt.registerLazySingleton<GetFavoritesUseCase>(
+    () => GetFavoritesUseCase(repository: getIt<FavoriteRepository>()),
+  );
+  getIt.registerLazySingleton<ToggleFavoriteUseCase>(
+    () => ToggleFavoriteUseCase(repository: getIt<FavoriteRepository>()),
+  );
+  getIt.registerLazySingleton<RemoveFavoriteUseCase>(
+    () => RemoveFavoriteUseCase(repository: getIt<FavoriteRepository>()),
+  );
+
   getIt.registerLazySingleton<ProductApi>(() => ProductApi());
   getIt.registerLazySingleton<ProductRepository>(
     () => ProductRepositoryImpl(api: getIt<ProductApi>()),
@@ -38,6 +62,9 @@ void setupDependencies() {
       searchProducts: getIt<SearchProductsUseCase>(),
       getProductsByCategory: getIt<GetProductsByCategoryUseCase>(),
       getCategories: getIt<GetCategoriesUseCase>(),
+      getFavorites: getIt<GetFavoritesUseCase>(),
+      toggleFavorite: getIt<ToggleFavoriteUseCase>(),
+      removeFavorite: getIt<RemoveFavoriteUseCase>(),
     ),
   );
 
