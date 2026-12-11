@@ -3,39 +3,15 @@ import 'package:easy_shop/features/home/presentation/home_page.dart';
 import 'package:easy_shop/features/home/presentation/home_view_model.dart';
 import 'package:flutter/material.dart';
 
-class MainPage extends StatefulWidget {
+class MainPage extends StatelessWidget {
   const new({super.key});
-
-  @override
-  State<MainPage> createState() => _MainPageState();
-}
-
-class _MainPageState extends State<MainPage> {
-  int selectedIndex = 0;
-
-  List<Widget> pages = [
-    HomePage(viewModel: getIt<HomeViewModel>()),
-  ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text('Easy Shop')),
-      body: SafeArea(child: pages[selectedIndex]),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: selectedIndex,
-        onDestinationSelected: (value) {
-          setState(() {
-            selectedIndex = value;
-          });
-        },
-        destinations: [
-          NavigationDestination(
-            icon: Icon(Icons.storefront_outlined),
-            selectedIcon: Icon(Icons.storefront),
-            label: 'Products',
-          ),
-        ],
+      body: SafeArea(
+        child: HomePage(viewModel: getIt<HomeViewModel>()),
       ),
     );
   }
