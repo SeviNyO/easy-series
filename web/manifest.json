@@ -3,7 +3,7 @@
     "short_name": "Easy Shop",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#2a1b15",
+    "background_color": "#8e4d2f",
     "theme_color": "#8e4d2f",
     "description": "Easy Shop",
     "orientation": "portrait-primary",

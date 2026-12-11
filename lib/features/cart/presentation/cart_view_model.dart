@@ -38,7 +38,7 @@ class CartViewModel extends ChangeNotifier {
     try {
       items = await getCartItems.execute();
     } catch (e) {
-      errorMessage = e.toString();
+      errorMessage = e.toString().replaceFirst('Exception: ', '');
     } finally {
       isLoading = false;
       notifyListeners();
@@ -72,7 +72,7 @@ class CartViewModel extends ChangeNotifier {
       await action();
       items = await getCartItems.execute();
     } catch (e) {
-      errorMessage = e.toString();
+      errorMessage = e.toString().replaceFirst('Exception: ', '');
     }
 
     notifyListeners();

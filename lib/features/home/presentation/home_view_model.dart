@@ -47,7 +47,7 @@ class HomeViewModel extends ChangeNotifier {
       categories = await getCategories.execute();
       favorites = await getFavorites.execute();
     } catch (e) {
-      errorMessage = e.toString();
+      errorMessage = e.toString().replaceFirst('Exception: ', '');
     } finally {
       isLoading = false;
       notifyListeners();
@@ -97,7 +97,7 @@ class HomeViewModel extends ChangeNotifier {
     try {
       products = await action();
     } catch (e) {
-      errorMessage = e.toString();
+      errorMessage = e.toString().replaceFirst('Exception: ', '');
     } finally {
       isLoading = false;
       notifyListeners();
