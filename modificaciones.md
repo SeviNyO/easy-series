@@ -16,3 +16,4 @@ Abre solo el caso que necesitas. Las rutas de código parten de la raíz del pro
 - **Caso 10:** [Campos y valores null](CASOS/CAMPOS.md)
 - **Caso 11:** [Listas de objetos y objetos completos](CASOS/ATRIBUTOS.md)
 - **Caso 12:** [Otros cambios frecuentes](CASOS/EXTRAS.md)
+- **Caso 13:** [Error de Gradle al iniciar Android](CASOS/COMPILACION.md)
