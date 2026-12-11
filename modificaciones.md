@@ -1,6 +1,6 @@
 # Guía rápida de modificaciones
 
-> **Abre solo el caso que necesitas.** Los ejemplos se aplican en este mismo proyecto: no tienes que crear ni copiar otro. Esta guía es válida para **Easy Store** (`easy_store`, «Easy Store») y **Easy Ghibli** (`easy_shop`, «Easy Shop»). Cuando un ejemplo diga `easy_store`, usa `easy_shop` si estás en Ghibli.
+> **Abre solo el caso que necesitas.** Los ejemplos de rutas, imports y nombres corresponden a **este proyecto Easy Ghibli** (`easy_shop`, «Easy Shop»). No tienes que crear ni copiar otro proyecto. La guía equivalente en Easy Store usa `easy_store`.
 >
 > Las líneas indicadas corresponden a las versiones actuales de ambos repositorios. Después de editar se mueven: usa **Cmd+F** para buscar el texto de «Antes». Los `...` indican código que se conserva, **no texto que se escribe**. Para probar, pulsa **Run** en VS Code; si cambiaste una imagen o configuración, haz **Restart** en vez de solo Hot Reload.
 
@@ -35,35 +35,35 @@ Aquí **Run no basta**: debe ejecutarse una vez `dart run flutter_launcher_icons
 
 ### Paso 1 · Solo nombre visible (suele ser suficiente)
 
-Cambia «Easy Store» (o «Easy Shop» en Ghibli) por el nombre solicitado, por ejemplo «Mi Tienda»:
+Cambia «Easy Shop» por el nombre solicitado, por ejemplo «Mi Tienda»:
 
 **`android/app/src/main/AndroidManifest.xml` — línea 4**
 
-Antes: `android:label="Easy Store"`
+Antes: `android:label="Easy Shop"`
 
 Después: `android:label="Mi Tienda"`
 
 **`lib/main.dart` — línea 18**
 
-Antes: `title: 'Easy Store',`
+Antes: `title: 'Easy Shop',`
 
 Después: `title: 'Mi Tienda',`
 
 **`lib/features/main/main_page.dart` — línea 37**
 
-Antes: `appBar: AppBar(title: Text('Easy Store')),`
+Antes: `appBar: AppBar(title: Text('Easy Shop')),`
 
 Después: `appBar: AppBar(title: Text('Mi Tienda')),`
 
 **`lib/features/onboarding/onboarding_page.dart` — línea 7**
 
-Antes: `static const String title = 'Easy Store';`
+Antes: `static const String title = 'Easy Shop';`
 
 Después: `static const String title = 'Mi Tienda';`
 
 **`ios/Runner/Info.plist` — `CFBundleDisplayName`, línea 10**
 
-Antes: `<string>Easy Store</string>`
+Antes: `<string>Easy Shop</string>`
 
 Después: `<string>Mi Tienda</string>`
 
@@ -73,13 +73,13 @@ Si usarás web, cambia el nombre también en `web/index.html` y `web/manifest.js
 
 **`pubspec.yaml` — línea 1**
 
-Antes: `name: easy_store`
+Antes: `name: easy_shop`
 
 Después: `name: mi_tienda`
 
 En **todos los imports de `lib/`**, cambia solo el prefijo:
 
-Antes: `import 'package:easy_store/core/service_locator.dart';`
+Antes: `import 'package:easy_shop/core/service_locator.dart';`
 
 Después: `import 'package:mi_tienda/core/service_locator.dart';`
 
@@ -89,27 +89,27 @@ No renombres las clases. Si el editor marca imports sin resolver, usa la acción
 
 **`android/app/build.gradle.kts` — líneas 8 y 19**
 
-Antes: `namespace = "pe.edu.upc.easy_store"` y `applicationId = "pe.edu.upc.easy_store"`
+Antes: `namespace = "pe.edu.upc.easy_shop"` y `applicationId = "pe.edu.upc.easy_shop"`
 
 Después: `namespace = "pe.edu.upc.mi_tienda"` y `applicationId = "pe.edu.upc.mi_tienda"`
 
-**`android/app/src/main/kotlin/pe/edu/upc/easy_store/MainActivity.kt`**
+**`android/app/src/main/kotlin/pe/edu/upc/easy_shop/MainActivity.kt`**
 
-Antes: `package pe.edu.upc.easy_store`
+Antes: `package pe.edu.upc.easy_shop`
 
 Después: `package pe.edu.upc.mi_tienda`
 
-Mueve **ese mismo archivo**, sin crear otro proyecto, a `kotlin/pe/edu/upc/mi_tienda/MainActivity.kt`. En Ghibli, la carpeta inicial se llama `easy_shop`.
+Mueve **ese mismo archivo**, sin crear otro proyecto, a `kotlin/pe/edu/upc/mi_tienda/MainActivity.kt`.
 
 **`ios/Runner.xcodeproj/project.pbxproj` — busca `PRODUCT_BUNDLE_IDENTIFIER`**
 
-Antes: `pe.edu.upc.easyStore`
+Antes: `pe.edu.upc.easyShop`
 
 Después: `pe.edu.upc.miTienda`
 
-Cambia todas las apariciones de la app y conserva el sufijo `.RunnerTests` donde aparezca. En Ghibli el valor anterior es `pe.edu.upc.easyShop`.
+Cambia todas las apariciones de la app y conserva el sufijo `.RunnerTests` donde aparezca.
 
-> `lib/core/app_database.dart` contiene `easy_store.db` o `easy_shop.db`. **No hace falta cambiarlo.** Si lo cambias, obtendrás otra base sin los favoritos/carrito anteriores.
+> `lib/core/app_database.dart` contiene `easy_shop.db` o `easy_shop.db`. **No hace falta cambiarlo.** Si lo cambias, obtendrás otra base sin los favoritos/carrito anteriores.
 
 ---
 
@@ -186,22 +186,47 @@ Cambia `LoginPage` por `MainPage` y su import (caso 4). `BoxFit.cover` llena la 
 
 **Antes**
 ```dart
-import 'package:easy_store/features/auth/presentation/login_page.dart';
+import 'package:easy_shop/features/auth/presentation/login_page.dart';
 // En el botón:
 builder: (context) => const LoginPage(),
 ```
 **Después**
 ```dart
-import 'package:easy_store/features/main/main_page.dart';
+import 'package:easy_shop/features/main/main_page.dart';
 // En el botón:
 builder: (context) => const MainPage(),
 ```
 
 ### Paso 2 · `lib/core/service_locator.dart` (líneas 106–115)
 
-**Antes:** registros `AuthApi`, `AuthRepository`, `LoginUseCase`, `LoginViewModel`.
+**Antes — bloque completo al final de `setupDependencies()`**
+```dart
+  getIt.registerLazySingleton<AuthApi>(() => AuthApi());
+  getIt.registerLazySingleton<AuthRepository>(
+    () => AuthRepositoryImpl(api: getIt<AuthApi>()),
+  );
+  getIt.registerLazySingleton<LoginUseCase>(
+    () => LoginUseCase(repository: getIt<AuthRepository>()),
+  );
+  getIt.registerLazySingleton<LoginViewModel>(
+    () => LoginViewModel(login: getIt<LoginUseCase>()),
+  );
+}
+```
+**Después — desaparecen los cuatro registros; se conserva el `}` final**
+```dart
+}
+```
 
-**Después:** quita **solo** esos registros y los imports de `features/auth/`.
+**Antes — imports al principio del mismo archivo**
+```dart
+import 'package:easy_shop/features/auth/application/login_use_case.dart';
+import 'package:easy_shop/features/auth/domain/auth_repository.dart';
+import 'package:easy_shop/features/auth/infrastructure/auth_repository_impl.dart';
+import 'package:easy_shop/features/auth/infrastructure/remote/auth_api.dart';
+import 'package:easy_shop/features/auth/presentation/login_view_model.dart';
+```
+**Después — borra estas cinco líneas.** Los imports de `home`, `favorites` y `cart` se quedan.
 
 ### Paso 3 · Limpiar (opcional)
 
@@ -227,31 +252,152 @@ pages = [
 ```
 **Después**
 ```dart
+// En _MainPageState, conserva el HomeViewModel:
+late final HomeViewModel viewModel;
+late final List<Widget> pages;
+
+// Dentro de initState(), después de super.initState():
+viewModel = getIt<HomeViewModel>();
 pages = [
   HomePage(viewModel: viewModel),
   FavoritesPage(viewModel: viewModel),
 ];
 ```
 
-Quita también el destino `Cart`, el campo/inicialización `cartViewModel` y los imports de `CartPage`/`CartViewModel`. `pages` y `destinations` deben quedar en el mismo orden: **Home, Favorites**.
+**Antes — tercer destino en `NavigationBar`**
+```dart
+NavigationDestination(
+  icon: Icon(Icons.shopping_cart_outlined),
+  selectedIcon: Icon(Icons.shopping_cart),
+  label: 'Cart',
+),
+```
+**Después — elimina ese bloque; quedan los destinos `Home` y `Favorites`.** Elimina también estas dos líneas de imports:
+```dart
+import 'package:easy_shop/features/cart/presentation/cart_page.dart';
+import 'package:easy_shop/features/cart/presentation/cart_view_model.dart';
+```
 
 ### Paso 2 · `lib/features/home/presentation/home_page.dart` y `lib/features/favorites/presentation/favorites_page.dart`
 
-**Antes:** campo `CartViewModel cartViewModel`, parámetro `required this.cartViewModel`, argumento `cartViewModel:` al abrir `ProductDetailPage`. En Home aparece como `widget.cartViewModel`.
+**Antes — en `HomePage`**
+```dart
+final CartViewModel cartViewModel;
+const new({super.key, required this.viewModel, required this.cartViewModel});
+// Al abrir ProductDetailPage:
+cartViewModel: widget.cartViewModel,
+```
+**Después — en `HomePage`**
+```dart
+const new({super.key, required this.viewModel});
+// En ProductDetailPage queda: product: product, viewModel: widget.viewModel,
+```
 
-**Después:** quita esos fragmentos y el import de `cart_view_model.dart` **en ambos archivos**.
+**Antes — en `FavoritesPage`**
+```dart
+final CartViewModel cartViewModel;
+const new({super.key, required this.viewModel, required this.cartViewModel});
+// Al abrir ProductDetailPage:
+cartViewModel: cartViewModel,
+```
+**Después — en `FavoritesPage`**
+```dart
+const new({super.key, required this.viewModel});
+// En ProductDetailPage queda: product: product, viewModel: viewModel,
+```
+Elimina de ambos archivos el import de `features/cart/presentation/cart_view_model.dart`. Si el constructor aparece en varias líneas, elimina únicamente `required this.cartViewModel,`.
 
 ### Paso 3 · `lib/features/home/presentation/product_detail_page.dart`
 
-**Antes:** campo/parámetro `CartViewModel` y `SizedBox` con el botón `FilledButton.icon` «Add to cart» (aprox. línea 89).
+**Antes — campos y constructor**
+```dart
+final CartViewModel cartViewModel;
+const new({
+  super.key,
+  required this.product,
+  required this.viewModel,
+  required this.cartViewModel,
+});
+```
+**Después**
+```dart
+const new({
+  super.key,
+  required this.product,
+  required this.viewModel,
+});
+```
 
-**Después:** quita el campo, parámetro, import y **todo** ese `SizedBox`. Conserva el botón de favoritos.
+**Antes — al final de `ListView.children`** (desde `SizedBox(height: 24)` hasta el cierre del botón):
+```dart
+SizedBox(height: 24),
+SizedBox(
+  width: double.infinity,
+  child: FilledButton.icon(
+    onPressed: () async {
+      await cartViewModel.addProduct(product);
+      if (!context.mounted) {
+        return;
+      }
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Added to cart')),
+      );
+    },
+    icon: Icon(Icons.add_shopping_cart),
+    label: Text('Add to cart'),
+  ),
+),
+```
+**Después — el `ListView.children` termina así**
+```dart
+Text('Brand: ${product.brand ?? 'No brand'}'),
+],
+```
+Elimina también el import de `features/cart/presentation/cart_view_model.dart`. **No** quites el `IconButton` de favoritos del `SliverAppBar`.
 
 ### Paso 4 · `lib/core/service_locator.dart` (bloques desde línea 51; `CartViewModel` en 97)
 
-**Antes:** registros `CartDao`, `CartRepository`, los cuatro casos de uso `Cart...UseCase` y `CartViewModel`.
+**Antes — bloque completo entre favoritos y productos**
+```dart
+getIt.registerLazySingleton<CartDao>(
+  () => CartDao(appDatabase: getIt<AppDatabase>()),
+);
+getIt.registerLazySingleton<CartRepository>(
+  () => CartRepositoryImpl(dao: getIt<CartDao>()),
+);
+getIt.registerLazySingleton<GetCartItemsUseCase>(
+  () => GetCartItemsUseCase(repository: getIt<CartRepository>()),
+);
+getIt.registerLazySingleton<AddCartItemUseCase>(
+  () => AddCartItemUseCase(repository: getIt<CartRepository>()),
+);
+getIt.registerLazySingleton<UpdateCartItemQuantityUseCase>(
+  () => UpdateCartItemQuantityUseCase(repository: getIt<CartRepository>()),
+);
+getIt.registerLazySingleton<RemoveCartItemUseCase>(
+  () => RemoveCartItemUseCase(repository: getIt<CartRepository>()),
+);
+```
+**Después — este bloque desaparece; `ProductApi` sigue justo después de los favoritos:**
+```dart
+getIt.registerLazySingleton<RemoveFavoriteUseCase>(
+  () => RemoveFavoriteUseCase(repository: getIt<FavoriteRepository>()),
+);
+getIt.registerLazySingleton<ProductApi>(() => ProductApi());
+```
 
-**Después:** quita esos registros y sus imports; **conserva** `AppDatabase` y `FavoriteDao`.
+**Antes — otro bloque más abajo:**
+```dart
+getIt.registerLazySingleton<CartViewModel>(
+  () => CartViewModel(
+    getCartItems: getIt<GetCartItemsUseCase>(),
+    addCartItem: getIt<AddCartItemUseCase>(),
+    updateCartItemQuantity: getIt<UpdateCartItemQuantityUseCase>(),
+    removeCartItem: getIt<RemoveCartItemUseCase>(),
+  ),
+);
+```
+**Después:** este bloque también desaparece. Elimina todos los imports de `features/cart/` en este archivo. **Conserva** `AppDatabase`, `FavoriteDao`, `ProductApi` y `HomeViewModel`.
 
 ### Paso 5 · Limpiar (opcional)
 
@@ -270,11 +416,34 @@ Busca `return Dismissible(`: línea **44 Ghibli** / **40 Store**.
 return Dismissible(
   key: ValueKey(product.id),
   direction: DismissDirection.endToStart,
-  background: Container(...),
+  background: Container(
+    color: Theme.of(context).colorScheme.error,
+    alignment: Alignment.centerRight,
+    padding: const EdgeInsets.only(right: 16),
+    child: Icon(
+      Icons.delete,
+      color: Theme.of(context).colorScheme.onError,
+    ),
+  ),
   onDismissed: (direction) {
     viewModel.removeFavoriteProduct(product.id);
   },
-  child: GestureDetector(...),
+  child: GestureDetector(
+    onTap: () => Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => ProductDetailPage(
+          product: product,
+          viewModel: viewModel,
+          cartViewModel: cartViewModel,
+        ),
+      ),
+    ),
+    child: ProductCard(
+      product: product,
+      onDelete: () => viewModel.removeFavoriteProduct(product.id),
+    ),
+  ),
 );
 ```
 **Después**
@@ -310,31 +479,118 @@ Elimina `cartViewModel:` del ejemplo. La papelera de Favoritos permanece.
 **Antes** (controller línea 19; `Padding` del buscador al inicio del `Column`):
 ```dart
 final TextEditingController searchController = TextEditingController();
-// Padding con TextField + botón Search
-searchController.clear();    // dentro del dropdown
-searchController.dispose();  // dentro de dispose()
+Padding(
+  padding: const EdgeInsets.all(8),
+  child: Row(
+    children: [
+      Expanded(
+        child: TextField(
+          controller: searchController,
+          decoration: InputDecoration(
+            border: OutlineInputBorder(),
+            hint: Text('Search products'),
+          ),
+          onSubmitted: (value) => widget.viewModel.search(value),
+        ),
+      ),
+      SizedBox(width: 8),
+      FilledButton(
+        onPressed: () => widget.viewModel.search(searchController.text),
+        child: Text('Search'),
+      ),
+    ],
+  ),
+),
 ```
-**Después:** quita el controller, **todo** el `Padding` del buscador, el `clear()` y el `dispose()`; si `dispose()` queda vacío, elimina el método. Deja el `DropdownButton` si conservarás categorías.
+**Después — desaparecen el controller y TODO ese `Padding`.** El `Column.children` comienza por el `Padding` del dropdown (con su margen original). En el mismo archivo cambia además:
+
+**Antes — dentro de `DropdownButton.onChanged`**
+```dart
+onChanged: (value) {
+  searchController.clear();
+  widget.viewModel.filterByCategory(
+    value == null || value.isEmpty ? null : value,
+  );
+},
+```
+**Después**
+```dart
+onChanged: (value) {
+  widget.viewModel.filterByCategory(
+    value == null || value.isEmpty ? null : value,
+  );
+},
+```
+**Antes — al final de `_HomePageState`**
+```dart
+@override
+void dispose() {
+  searchController.dispose();
+  super.dispose();
+}
+```
+**Después:** elimina el método completo: ya no queda controlador que liberar.
 
 ### Paso 2 · `lib/features/home/presentation/home_view_model.dart` (método línea 57)
 
-**Antes:** `SearchProductsUseCase searchProducts`, su `required this.searchProducts` y `Future<void> search(String query)`.
-
-**Después:** quita los tres fragmentos y su import. **Conserva** `_loadProducts` si mantienes el filtro por categorías.
+**Antes**
+```dart
+final SearchProductsUseCase searchProducts;
+// Dentro de new({ ... }):
+required this.searchProducts,
+// Método completo:
+Future<void> search(String query) async {
+  selectedCategory = null;
+  await _loadProducts(() => searchProducts.execute(query));
+}
+```
+**Después:** ya no están esas líneas. En `new({ ... })`, `required this.getProducts,` va seguido por `required this.getProductsByCategory,`; `filterByCategory(...)` permanece y sigue usando `_loadProducts`. Elimina el import de `search_products_use_case.dart`.
 
 ### Paso 3 · `lib/core/service_locator.dart` (líneas 77–78 y 89)
 
-**Antes:** registro `SearchProductsUseCase`, su import y argumento `searchProducts:` al crear `HomeViewModel`.
-
-**Después:** quita esos tres fragmentos.
+**Antes**
+```dart
+getIt.registerLazySingleton<SearchProductsUseCase>(
+  () => SearchProductsUseCase(repository: getIt<ProductRepository>()),
+);
+// Dentro del registro de HomeViewModel:
+searchProducts: getIt<SearchProductsUseCase>(),
+```
+**Después:** elimina el registro y la línea `searchProducts:`; `getProducts:` queda seguido por `getProductsByCategory:`. Elimina también el import de `search_products_use_case.dart`.
 
 ### Paso 4 · Capa de productos
 
 **Archivos:** `lib/features/home/domain/product_repository.dart`, `lib/features/home/infrastructure/product_repository_impl.dart` y `lib/features/home/infrastructure/remote/product_api.dart`.
 
-**Antes:** método `searchProducts(String query)` en cada archivo.
+**Antes — `product_repository.dart`**
+```dart
+Future<List<Product>> searchProducts(String query);
+```
+**Después:** elimina esa línea; permanecen `getProducts`, `getCategories` y `getProductsByCategory`.
 
-**Después:** quita los tres métodos y los imports sobrantes. Puedes borrar `lib/features/home/application/search_products_use_case.dart`.
+**Antes — `product_repository_impl.dart`**
+```dart
+@override
+Future<List<Product>> searchProducts(String query) async {
+  if (query.trim().isEmpty) {
+    return getProducts();
+  }
+  final List<ProductDto> dtos = await api.searchProducts(query.trim());
+  return dtos.map(_toProduct).toList();
+}
+```
+**Después:** elimina ese método completo. `_toProduct(ProductDto dto)` permanece.
+
+**Antes — `product_api.dart`**
+```dart
+Future<List<ProductDto>> searchProducts(String query) {
+  final Uri uri = Uri.parse('$baseUrl/products/search').replace(
+    queryParameters: {'q': query, 'limit': '0'},
+  );
+  return _getProducts(uri);
+}
+```
+**Después:** elimina ese método completo; conserva `_getProducts`. Ya puedes borrar `lib/features/home/application/search_products_use_case.dart`.
 
 ---
 
@@ -342,29 +598,154 @@ searchController.dispose();  // dentro de dispose()
 
 ### Paso 1 · `lib/features/home/presentation/home_page.dart`
 
-**Antes:** `Padding` que contiene `DropdownButton<String>` (línea **59 Ghibli / 57 Store**).
-
-**Después:** elimina **todo ese Padding**. Conserva el buscador si lo necesitas.
+**Antes — `Column.children` (línea 59 Ghibli / 57 Store):**
+```dart
+Padding(
+  padding: const EdgeInsets.symmetric(horizontal: 8),
+  child: DropdownButton<String>(
+    value: widget.viewModel.selectedCategory ?? '',
+    isExpanded: true,
+    items: [
+      DropdownMenuItem(value: '', child: Text('All categories')),
+      ...widget.viewModel.categories.map(
+        (category) => DropdownMenuItem(
+          value: category.slug,
+          child: Text(category.name),
+        ),
+      ),
+    ],
+    onChanged: (value) {
+      searchController.clear();
+      widget.viewModel.filterByCategory(
+        value == null || value.isEmpty ? null : value,
+      );
+    },
+  ),
+),
+Expanded(
+  child: widget.viewModel.isLoading
+```
+**Después — desaparece el `Padding`; la lista empieza inmediatamente después del buscador:**
+```dart
+Expanded(
+  child: widget.viewModel.isLoading
+```
+Elimina el `Padding` que **contiene `DropdownButton`**, no el del buscador. Si ya quitaste también el buscador (caso 7), `Expanded` será el primer hijo del `Column`.
 
 ### Paso 2 · `lib/features/home/presentation/home_view_model.dart` (método desde línea 62)
 
-**Antes:** campos `getCategories`, `getProductsByCategory`, `categories`, `selectedCategory`; sus parámetros `required this...`; línea `categories = await getCategories.execute()` en `loadInitialData()`; método `filterByCategory`.
+**Antes — campos y constructor (`HomeViewModel`):**
+```dart
+final GetProductsByCategoryUseCase getProductsByCategory;
+final GetCategoriesUseCase getCategories;
+List<Category> categories = [];
+String? selectedCategory;
+// Dentro de new({ ... }):
+required this.getProductsByCategory,
+required this.getCategories,
+```
+**Después:** elimina esas seis líneas y los imports de `get_products_by_category_use_case.dart`, `get_categories_use_case.dart` y `category.dart`. Conserva `products`, `favorites`, `getProducts` y `searchProducts` si todavía tienes búsqueda.
 
-**Después:** quita **solo** esos campos, parámetros, línea y método, además de sus imports. Si conservas `search()`, quita también `selectedCategory = null` de ese método. Mantén `_loadProducts` mientras haya búsqueda.
+**Antes — dentro de `loadInitialData()`**
+```dart
+products = await getProducts.execute();
+categories = await getCategories.execute();
+favorites = await getFavorites.execute();
+```
+**Después**
+```dart
+products = await getProducts.execute();
+favorites = await getFavorites.execute();
+```
+
+**Antes — método `search`, si NO quitaste búsqueda**
+```dart
+Future<void> search(String query) async {
+  selectedCategory = null;
+  await _loadProducts(() => searchProducts.execute(query));
+}
+```
+**Después**
+```dart
+Future<void> search(String query) async {
+  await _loadProducts(() => searchProducts.execute(query));
+}
+```
+
+**Antes — método completo de filtro**
+```dart
+Future<void> filterByCategory(String? category) async {
+  selectedCategory = category;
+  if (category == null) {
+    await _loadProducts(getProducts.execute);
+    return;
+  }
+  await _loadProducts(() => getProductsByCategory.execute(category));
+}
+```
+**Después:** elimina el método completo. Mantén `_loadProducts` si sigue `search`.
 
 ### Paso 3 · `lib/core/service_locator.dart` (líneas 80–84 y 90–91)
 
-**Antes:** registros/imports `GetCategoriesUseCase`, `GetProductsByCategoryUseCase` y argumentos `getCategories:`/`getProductsByCategory:`.
-
-**Después:** quítalos.
+**Antes**
+```dart
+getIt.registerLazySingleton<GetProductsByCategoryUseCase>(
+  () => GetProductsByCategoryUseCase(repository: getIt<ProductRepository>()),
+);
+getIt.registerLazySingleton<GetCategoriesUseCase>(
+  () => GetCategoriesUseCase(repository: getIt<ProductRepository>()),
+);
+// Dentro de HomeViewModel(...):
+getProductsByCategory: getIt<GetProductsByCategoryUseCase>(),
+getCategories: getIt<GetCategoriesUseCase>(),
+```
+**Después:** elimina esos dos registros y dos argumentos. En `HomeViewModel(...)`, `searchProducts:` queda seguido por `getFavorites:` si conservaste búsqueda. Elimina los imports de los dos casos de uso.
 
 ### Paso 4 · Capa de productos
 
 **Archivos:** `lib/features/home/domain/product_repository.dart`, `lib/features/home/infrastructure/product_repository_impl.dart` y `lib/features/home/infrastructure/remote/product_api.dart`.
 
-**Antes:** métodos `getCategories` y `getProductsByCategory`.
+**Antes — `product_repository.dart`:**
+```dart
+Future<List<Category>> getCategories();
+Future<List<Product>> getProductsByCategory(String category);
+```
+**Después:** elimina ambas líneas y el import de `category.dart`; conserva `getProducts` y `searchProducts` si aún lo usas.
 
-**Después:** quítalos de los tres archivos, junto con imports sobrantes. Sin otras referencias, puedes borrar `get_categories_use_case.dart`, `get_products_by_category_use_case.dart`, `category.dart` y `category_dto.dart` en sus carpetas `lib/features/home/...`.
+**Antes — `product_repository_impl.dart`:**
+```dart
+@override
+Future<List<Category>> getCategories() async {
+  final List<CategoryDto> dtos = await api.getCategories();
+  return dtos.map((dto) => Category(slug: dto.slug, name: dto.name)).toList();
+}
+@override
+Future<List<Product>> getProductsByCategory(String category) async {
+  final List<ProductDto> dtos = await api.getProductsByCategory(category);
+  return dtos.map(_toProduct).toList();
+}
+```
+**Después:** elimina ambos métodos y los imports de `category.dart` y `category_dto.dart`. El resto permanece.
+
+**Antes — `product_api.dart`:**
+```dart
+Future<List<CategoryDto>> getCategories() async {
+  final Uri uri = Uri.parse('$baseUrl/products/categories');
+  final http.Response response = await http.get(uri);
+  if (response.statusCode == HttpStatus.ok) {
+    final List jsons = jsonDecode(response.body);
+    return jsons.map((json) => CategoryDto.fromJson(json)).toList();
+  }
+  throw Exception('Failed to load categories');
+}
+Future<List<ProductDto>> getProductsByCategory(String category) {
+  final Uri uri = Uri.parse(
+    '$baseUrl/products/category/${Uri.encodeComponent(category)}',
+  ).replace(queryParameters: {'limit': '0'});
+  return _getProducts(uri);
+}
+```
+**Después:** elimina ambos métodos y el import de `category_dto.dart`. Deja `_getProducts`, `getProducts` y `searchProducts` si aún lo usas. Ya puedes borrar `get_categories_use_case.dart`, `get_products_by_category_use_case.dart`, `category.dart` y `category_dto.dart` de `lib/features/home/` si no quedan referencias.
 
 > **Conserva `Product.category` y `ProductDto.category`:** quitar el *filtro* no significa quitar la categoría que muestran las tarjetas. Si eliminaste tanto búsqueda como filtro, `_loadProducts` ya no se usa y puedes quitarlo.
 
