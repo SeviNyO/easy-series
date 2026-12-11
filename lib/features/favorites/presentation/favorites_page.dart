@@ -62,9 +62,6 @@ class FavoritesPage extends StatelessWidget {
                       ),
                       child: ProductCard(
                         product: product,
-                        isFavorite: true,
-                        onToggleFavorite: () =>
-                            viewModel.toggleFavoriteProduct(product),
                         onDelete: () =>
                             viewModel.removeFavoriteProduct(product.id),
                       ),

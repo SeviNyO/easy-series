@@ -4,14 +4,14 @@ import 'package:flutter/material.dart';
 class ProductCard extends StatelessWidget {
   final Product product;
   final bool isFavorite;
-  final VoidCallback onToggleFavorite;
+  final VoidCallback? onToggleFavorite;
   final VoidCallback? onDelete;
 
   const new({
     super.key,
     required this.product,
-    required this.isFavorite,
-    required this.onToggleFavorite,
+    this.isFavorite = false,
+    this.onToggleFavorite,
     this.onDelete,
   });
 
@@ -72,12 +72,13 @@ class ProductCard extends StatelessWidget {
             Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                IconButton(
-                  onPressed: onToggleFavorite,
-                  icon: Icon(
-                    isFavorite ? Icons.favorite : Icons.favorite_outline,
+                if (onToggleFavorite != null)
+                  IconButton(
+                    onPressed: onToggleFavorite,
+                    icon: Icon(
+                      isFavorite ? Icons.favorite : Icons.favorite_outline,
+                    ),
                   ),
-                ),
                 if (onDelete != null)
                   IconButton(
                     onPressed: onDelete,
