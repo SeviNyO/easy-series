@@ -1,5 +1,5 @@
 import 'package:easy_shop/core/app_database.dart';
-import 'package:easy_shop/features/favorites/infrastructure/local/favorite_product_entity.dart';
+import 'package:easy_shop/features/favorites/infrastructure/local/favorite_serie_entity.dart';
 import 'package:sqflite/sqflite.dart';
 
 class FavoriteDao {
@@ -7,13 +7,13 @@ class FavoriteDao {
 
   const new({required this.appDatabase});
 
-  Future<List<FavoriteProductEntity>> getFavorites() async {
+  Future<List<FavoriteSerieEntity>> getFavorites() async {
     final Database database = await appDatabase.database;
     final List maps = await database.query('favorites');
-    return maps.map((map) => FavoriteProductEntity.fromMap(map)).toList();
+    return maps.map((map) => FavoriteSerieEntity.fromMap(map)).toList();
   }
 
-  Future<void> addFavorite(FavoriteProductEntity entity) async {
+  Future<void> addFavorite(FavoriteSerieEntity entity) async {
     final Database database = await appDatabase.database;
     await database.insert(
       'favorites',

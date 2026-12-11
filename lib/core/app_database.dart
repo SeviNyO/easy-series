@@ -11,28 +11,20 @@ class AppDatabase {
 
     return openDatabase(
       path,
-      version: 1,
+      version: 2,
       onCreate: (db, version) async {
         await db.execute('''
           create table favorites (
             id integer primary key,
-            title text,
-            description text,
-            category text,
-            price real,
-            rating real,
-            stock integer,
-            brand text,
-            thumbnail text
-          )
-        ''');
-        await db.execute('''
-          create table cart_items (
-            id integer primary key,
-            title text,
-            price real,
-            thumbnail text,
-            quantity integer
+            image text,
+            name text,
+            genres text not null default '[]',
+            premiered text,
+            status text,
+            averageRuntime integer,
+            summary text,
+            language text,
+            rating text
           )
         ''');
       },

@@ -1,28 +1,21 @@
 import 'package:easy_shop/features/favorites/application/get_favorites_use_case.dart';
 import 'package:easy_shop/features/favorites/application/remove_favorite_use_case.dart';
 import 'package:easy_shop/features/favorites/application/toggle_favorite_use_case.dart';
-import 'package:easy_shop/features/home/application/get_categories_use_case.dart';
-import 'package:easy_shop/features/home/application/get_products_by_category_use_case.dart';
-import 'package:easy_shop/features/home/application/get_products_use_case.dart';
-import 'package:easy_shop/features/home/application/search_products_use_case.dart';
-import 'package:easy_shop/features/home/domain/category.dart';
-import 'package:easy_shop/features/home/domain/product.dart';
+import 'package:easy_shop/features/home/application/get_series_use_case.dart';
+import 'package:easy_shop/features/home/application/search_series_use_case.dart';
+import 'package:easy_shop/features/home/domain/serie.dart';
 import 'package:flutter/material.dart';
 
 class HomeViewModel extends ChangeNotifier {
-  final GetProductsUseCase getProducts;
-  final SearchProductsUseCase searchProducts;
-  final GetProductsByCategoryUseCase getProductsByCategory;
-  final GetCategoriesUseCase getCategories;
+  final GetSeriesUseCase getSeries;
+  final SearchSeriesUseCase searchSeries;
   final GetFavoritesUseCase getFavorites;
   final ToggleFavoriteUseCase toggleFavorite;
   final RemoveFavoriteUseCase removeFavorite;
 
   new({
-    required this.getProducts,
-    required this.searchProducts,
-    required this.getProductsByCategory,
-    required this.getCategories,
+    required this.getSeries,
+    required this.searchSeries,
     required this.getFavorites,
     required this.toggleFavorite,
     required this.removeFavorite,
@@ -30,9 +23,8 @@ class HomeViewModel extends ChangeNotifier {
     loadInitialData();
   }
 
-  List<Product> products = [];
-  List<Category> categories = [];
-  List<Product> favorites = [];
+  List<Serie> series = [];
+  List<Serie> favorites = [];
   bool isLoading = false;
   String? errorMessage;
   String? selectedCategory;
@@ -43,9 +35,7 @@ class HomeViewModel extends ChangeNotifier {
     notifyListeners();
 
     try {
-      products = await getProducts.execute();
-      // CATEGORÍAS (caso 8): sin endpoint, quita esta llamada y el filtro.
-      categories = await getCategories.execute();
+      series = await getSeries.execute();
       favorites = await getFavorites.execute();
     } catch (e) {
       errorMessage = e.toString().replaceFirst('Exception: ', '');
@@ -55,36 +45,23 @@ class HomeViewModel extends ChangeNotifier {
     }
   }
 
-  // BUSCADOR (caso 7): si lo quitas, elimina este método y sus dependencias.
   Future<void> search(String query) async {
     selectedCategory = null;
-    await _loadProducts(() => searchProducts.execute(query));
-  }
-
-  // CATEGORÍAS (caso 8): si lo quitas, elimina este método y sus dependencias.
-  Future<void> filterByCategory(String? category) async {
-    selectedCategory = category;
-
-    if (category == null) {
-      await _loadProducts(getProducts.execute);
-      return;
-    }
-
-    await _loadProducts(() => getProductsByCategory.execute(category));
+    await _loadSeries(() => searchSeries.execute(query));
   }
 
   bool isFavorite(int id) {
-    return favorites.any((product) => product.id == id);
+    return favorites.any((serie) => serie.id == id);
   }
 
-  Future<void> toggleFavoriteProduct(Product product) async {
-    await toggleFavorite.execute(product);
+  Future<void> toggleFavoriteSerie(Serie serie) async {
+    await toggleFavorite.execute(serie);
     favorites = await getFavorites.execute();
     notifyListeners();
   }
 
-  Future<void> removeFavoriteProduct(int id) async {
-    favorites = favorites.where((product) => product.id != id).toList();
+  Future<void> removeFavoriteSerie(int id) async {
+    favorites = favorites.where((serie) => serie.id != id).toList();
     notifyListeners();
 
     await removeFavorite.execute(id);
@@ -92,13 +69,13 @@ class HomeViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> _loadProducts(Future<List<Product>> Function() action) async {
+  Future<void> _loadSeries(Future<List<Serie>> Function() action) async {
     isLoading = true;
     errorMessage = null;
     notifyListeners();
 
     try {
-      products = await action();
+      series = await action();
     } catch (e) {
       errorMessage = e.toString().replaceFirst('Exception: ', '');
     } finally {

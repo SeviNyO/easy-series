@@ -1,15 +1,13 @@
-import 'package:easy_shop/features/cart/presentation/cart_view_model.dart';
-import 'package:easy_shop/features/home/domain/product.dart';
+import 'package:easy_shop/features/home/domain/serie.dart';
 import 'package:easy_shop/features/home/presentation/home_view_model.dart';
-import 'package:easy_shop/features/home/presentation/product_card.dart';
-import 'package:easy_shop/features/home/presentation/product_detail_page.dart';
+import 'package:easy_shop/features/home/presentation/serie_card.dart';
+import 'package:easy_shop/features/home/presentation/serie_detail_page.dart';
 import 'package:flutter/material.dart';
 
 class HomePage extends StatefulWidget {
   final HomeViewModel viewModel;
-  final CartViewModel cartViewModel;
 
-  const new({super.key, required this.viewModel, required this.cartViewModel});
+  const new({super.key, required this.viewModel});
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -31,7 +29,6 @@ class _HomePageState extends State<HomePage> {
       builder: (context, child) {
         return Column(
           children: [
-            // BUSCADOR (caso 7): quita este Padding y sigue la guía para limpiar referencias.
             Padding(
               padding: const EdgeInsets.all(8),
               child: Row(
@@ -41,7 +38,7 @@ class _HomePageState extends State<HomePage> {
                       controller: searchController,
                       decoration: InputDecoration(
                         border: OutlineInputBorder(),
-                        hint: Text('Search products'),
+                        hint: Text('Search series'),
                       ),
                       onSubmitted: (value) => widget.viewModel.search(value),
                     ),
@@ -55,58 +52,34 @@ class _HomePageState extends State<HomePage> {
                 ],
               ),
             ),
-            // CATEGORÍAS (caso 8): quita este Padding y sigue la guía.
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8),
-              child: DropdownButton<String>(
-                value: widget.viewModel.selectedCategory ?? '',
-                isExpanded: true,
-                items: [
-                  DropdownMenuItem(value: '', child: Text('All categories')),
-                  ...widget.viewModel.categories.map(
-                    (category) => DropdownMenuItem(
-                      value: category.slug,
-                      child: Text(category.name),
-                    ),
-                  ),
-                ],
-                onChanged: (value) {
-                  searchController.clear();
-                  widget.viewModel.filterByCategory(
-                    value == null || value.isEmpty ? null : value,
-                  );
-                },
-              ),
-            ),
             Expanded(
               child: widget.viewModel.isLoading
                   ? Center(child: CircularProgressIndicator())
                   : widget.viewModel.errorMessage != null
                   ? Center(child: Text(widget.viewModel.errorMessage!))
-                  : widget.viewModel.products.isEmpty
-                  ? Center(child: Text('No products found'))
+                  : widget.viewModel.series.isEmpty
+                  ? Center(child: Text('No series found'))
                   : ListView.builder(
                       padding: const EdgeInsets.only(bottom: 8),
-                      itemCount: widget.viewModel.products.length,
+                      itemCount: widget.viewModel.series.length,
                       itemBuilder: (context, index) {
-                        final Product product =
-                            widget.viewModel.products[index];
+                        final Serie serie =
+                            widget.viewModel.series[index];
                         return GestureDetector(
                           onTap: () => Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) => ProductDetailPage(
-                                product: product,
+                              builder: (context) => SerieDetailPage(
+                                serie: serie,
                                 viewModel: widget.viewModel,
-                                cartViewModel: widget.cartViewModel,
                               ),
                             ),
                           ),
-                          child: ProductCard(
-                            product: product,
-                            isFavorite: widget.viewModel.isFavorite(product.id),
+                          child: SerieCard(
+                            serie: serie,
+                            isFavorite: widget.viewModel.isFavorite(serie.id),
                             onToggleFavorite: () =>
-                                widget.viewModel.toggleFavoriteProduct(product),
+                                widget.viewModel.toggleFavoriteSerie(serie),
                           ),
                         );
                       },

@@ -1,15 +1,13 @@
-import 'package:easy_shop/features/cart/presentation/cart_view_model.dart';
-import 'package:easy_shop/features/home/domain/product.dart';
+import 'package:easy_shop/features/home/domain/serie.dart';
 import 'package:easy_shop/features/home/presentation/home_view_model.dart';
-import 'package:easy_shop/features/home/presentation/product_card.dart';
-import 'package:easy_shop/features/home/presentation/product_detail_page.dart';
+import 'package:easy_shop/features/home/presentation/serie_card.dart';
+import 'package:easy_shop/features/home/presentation/serie_detail_page.dart';
 import 'package:flutter/material.dart';
 
 class FavoritesPage extends StatelessWidget {
   final HomeViewModel viewModel;
-  final CartViewModel cartViewModel;
 
-  const new({super.key, required this.viewModel, required this.cartViewModel});
+  const new({super.key, required this.viewModel});
 
   @override
   Widget build(BuildContext context) {
@@ -35,48 +33,26 @@ class FavoritesPage extends StatelessWidget {
                 padding: const EdgeInsets.only(bottom: 8),
                 itemCount: viewModel.favorites.length,
                 itemBuilder: (context, index) {
-                  final Product product = viewModel.favorites[index];
+                  final Serie serie = viewModel.favorites[index];
 
-                  // DESLIZAR (caso 6): quita Dismissible, conserva GestureDetector.
-                  return Dismissible(
-                    key: ValueKey(product.id),
-                    direction: DismissDirection.endToStart,
-                    background: Container(
-                      color: Theme.of(context).colorScheme.error,
-                      alignment: Alignment.centerRight,
-                      padding: const EdgeInsets.only(right: 16),
-                      child: Icon(
-                        Icons.delete,
-                        color: Theme.of(context).colorScheme.onError,
-                      ),
-                    ),
-                    onDismissed: (direction) {
-                      viewModel.removeFavoriteProduct(product.id);
-                    },
-                    child: GestureDetector(
+                  return GestureDetector(
                       onTap: () => Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => ProductDetailPage(
-                            product: product,
+                          builder: (context) => SerieDetailPage(
+                            serie: serie,
                             viewModel: viewModel,
-                            cartViewModel: cartViewModel,
                           ),
                         ),
                       ),
-                      child: ProductCard(
-                        product: product,
+                      child: SerieCard(
+                        serie: serie,
                         onDelete: () =>
-                            viewModel.removeFavoriteProduct(product.id),
+                            viewModel.removeFavoriteSerie(serie.id),
                       ),
-                    ),
-                  );
+                    );
                 },
               ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(8),
-              child: Text('Total favorites: ${viewModel.favorites.length}'),
             ),
           ],
         );

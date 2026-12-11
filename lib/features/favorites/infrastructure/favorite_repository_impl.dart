@@ -1,7 +1,7 @@
 import 'package:easy_shop/features/favorites/domain/favorite_repository.dart';
 import 'package:easy_shop/features/favorites/infrastructure/local/favorite_dao.dart';
-import 'package:easy_shop/features/favorites/infrastructure/local/favorite_product_entity.dart';
-import 'package:easy_shop/features/home/domain/product.dart';
+import 'package:easy_shop/features/favorites/infrastructure/local/favorite_serie_entity.dart';
+import 'package:easy_shop/features/home/domain/serie.dart';
 
 class FavoriteRepositoryImpl implements FavoriteRepository {
   final FavoriteDao dao;
@@ -9,38 +9,40 @@ class FavoriteRepositoryImpl implements FavoriteRepository {
   const new({required this.dao});
 
   @override
-  Future<List<Product>> getFavorites() async {
-    final List<FavoriteProductEntity> entities = await dao.getFavorites();
+  Future<List<Serie>> getFavorites() async {
+    final List<FavoriteSerieEntity> entities = await dao.getFavorites();
     return entities
         .map(
-          (entity) => Product(
+          (entity) => Serie(
             id: entity.id,
-            title: entity.title,
-            description: entity.description,
-            category: entity.category,
-            price: entity.price,
+            image: entity.image,
+            name: entity.name,
+            genres: entity.genres,
+            premiered: entity.premiered,
+            status: entity.status,
+            averageRuntime: entity.averageRuntime,
+            summary: entity.summary,
+            language: entity.language,
             rating: entity.rating,
-            stock: entity.stock,
-            brand: entity.brand,
-            thumbnail: entity.thumbnail,
           ),
         )
         .toList();
   }
 
   @override
-  Future<void> addFavorite(Product product) async {
+  Future<void> addFavorite(Serie serie) async {
     await dao.addFavorite(
-      FavoriteProductEntity(
-        id: product.id,
-        title: product.title,
-        description: product.description,
-        category: product.category,
-        price: product.price,
-        rating: product.rating,
-        stock: product.stock,
-        brand: product.brand,
-        thumbnail: product.thumbnail,
+      FavoriteSerieEntity(
+        id: serie.id,
+        image: serie.image,
+        name: serie.name,
+        genres: serie.genres,
+        premiered: serie.premiered,
+        status: serie.status,
+        averageRuntime: serie.averageRuntime,
+        summary: serie.summary,
+        language: serie.language,
+        rating: serie.rating,
       ),
     );
   }

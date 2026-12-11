@@ -1,6 +1,4 @@
 import 'package:easy_shop/core/service_locator.dart';
-import 'package:easy_shop/features/cart/presentation/cart_page.dart';
-import 'package:easy_shop/features/cart/presentation/cart_view_model.dart';
 import 'package:easy_shop/features/favorites/presentation/favorites_page.dart';
 import 'package:easy_shop/features/home/presentation/home_page.dart';
 import 'package:easy_shop/features/home/presentation/home_view_model.dart';
@@ -16,19 +14,15 @@ class MainPage extends StatefulWidget {
 class _MainPageState extends State<MainPage> {
   int selectedIndex = 0;
   late final HomeViewModel viewModel;
-  late final CartViewModel cartViewModel;
   late final List<Widget> pages;
 
   @override
   void initState() {
     super.initState();
     viewModel = getIt<HomeViewModel>();
-    // CARRITO (caso 5): quita CartPage, esta instancia y argumentos de Home/Favorites.
-    cartViewModel = getIt<CartViewModel>();
     pages = [
-      HomePage(viewModel: viewModel, cartViewModel: cartViewModel),
-      FavoritesPage(viewModel: viewModel, cartViewModel: cartViewModel),
-      CartPage(viewModel: cartViewModel),
+      HomePage(viewModel: viewModel),
+      FavoritesPage(viewModel: viewModel),
     ];
   }
 
@@ -54,13 +48,7 @@ class _MainPageState extends State<MainPage> {
             icon: Icon(Icons.favorite_outline),
             selectedIcon: Icon(Icons.favorite),
             label: 'Favorites',
-          ),
-          // CARRITO (caso 5): quita esta pestaña junto con CartPage en pages.
-          NavigationDestination(
-            icon: Icon(Icons.shopping_cart_outlined),
-            selectedIcon: Icon(Icons.shopping_cart),
-            label: 'Cart',
-          ),
+          )
         ],
       ),
     );

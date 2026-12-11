@@ -1,12 +1,11 @@
-import 'package:easy_shop/features/auth/presentation/login_page.dart';
+import 'package:easy_shop/features/main/main_page.dart';
 import 'package:flutter/material.dart';
 
 class OnBoardingPage extends StatelessWidget {
-  // Replace this file with any PNG, or change the path for a JPG/WebP.
   static const String imagePath = 'assets/images/background.png';
   static const String title = 'Easy Shop';
   static const String message =
-      'Discover products and keep your favorites in one place.';
+      'Discover series and keep your favorites in one place.';
   static const String buttonText = 'Continue';
 
   const new({super.key});
@@ -48,11 +47,10 @@ class OnBoardingPage extends StatelessWidget {
                         SizedBox(
                           width: double.infinity,
                           child: FilledButton(
-                            // LOGIN (caso 4): cambia LoginPage por MainPage y su import.
                             onPressed: () => Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (context) => const LoginPage(),
+                                builder: (context) => const MainPage(),
                               ),
                             ),
                             child: const Text(buttonText),
